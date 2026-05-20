@@ -304,7 +304,7 @@ export const Dashboard: React.FC = () => {
                       </div>
                       <div className="flex items-center gap-4">
                         <p className={`font-bold text-lg whitespace-nowrap ${t.type === 'income' ? 'text-green-600' : 'text-gray-900'}`}>
-                          {t.type === 'income' ? '+' : '-'}${t.amount.toLocaleString()}
+                          {t.type === 'income' ? '+' : '-'}₹{t.amount.toLocaleString()}
                         </p>
                         <button 
                           onClick={() => handleDeleteTransaction(t.id)}
@@ -405,7 +405,7 @@ const StatCard: React.FC<{ title: string, amount: number, icon: React.ReactNode,
     </div>
     <div>
       <p className="text-sm font-medium text-gray-500 uppercase tracking-wider">{title}</p>
-      <h4 className="text-2xl font-bold text-gray-900 mt-1">${amount.toLocaleString()}</h4>
+      <h4 className="text-2xl font-bold text-gray-900 mt-1">₹{amount.toLocaleString()}</h4>
     </div>
   </motion.div>
 );
@@ -459,7 +459,7 @@ const ReportModal: React.FC<{
                    {highestExpense ? (
                      <div>
                        <p className="text-lg font-bold text-gray-900 line-clamp-1">{highestExpense.title}</p>
-                       <p className="text-xl font-black text-red-600">${highestExpense.amount.toLocaleString()}</p>
+                       <p className="text-xl font-black text-red-600">₹{highestExpense.amount.toLocaleString()}</p>
                      </div>
                    ) : <p className="text-gray-400">No expenses recorded.</p>}
                 </div>
@@ -486,7 +486,7 @@ const ReportModal: React.FC<{
                        <span className="font-medium text-gray-800">{t.title}</span>
                     </div>
                     <span className={`font-bold ${t.type === 'income' ? 'text-green-600' : 'text-gray-900'}`}>
-                      {t.type === 'income' ? '+' : '-'}${t.amount.toLocaleString()}
+                      {t.type === 'income' ? '+' : '-'}₹{t.amount.toLocaleString()}
                     </span>
                   </div>
                 ))}
@@ -508,7 +508,7 @@ const ReportStat: React.FC<{ label: string, value: string | number, color: strin
   <div className="text-center p-3 bg-gray-50 rounded-2xl border border-gray-100">
     <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">{label}</p>
     <p className={`text-lg font-bold ${color}`}>
-      {typeof value === 'number' ? `$${value.toLocaleString()}` : value}
+      {typeof value === 'number' ? `₹${value.toLocaleString()}` : value}
     </p>
   </div>
 );
